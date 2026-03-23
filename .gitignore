@@ -33,3 +33,7 @@ Thumbs.db
 
 # Vite
 client/.vite/
+node_modules
+dist
+.env
+*.db
