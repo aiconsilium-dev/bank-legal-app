@@ -3,106 +3,67 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
   body {
-    @apply bg-gray-50 text-gray-900;
+    @apply bg-background text-text-primary;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-accent text-white px-6 py-3 rounded-xl font-semibold hover:bg-accent-dark transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply bg-accent text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-accent-hover transition-colors;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
-
   .btn-secondary {
-    @apply bg-white text-primary border border-gray-200 px-6 py-3 rounded-xl font-semibold hover:bg-gray-50 transition-colors duration-150;
+    @apply bg-white text-gray-700 border border-border px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-50 transition-colors;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
-
   .btn-ghost {
-    @apply text-accent px-4 py-2 rounded-lg font-medium hover:bg-accent/10 transition-colors duration-150;
+    @apply bg-transparent text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-100 transition-colors;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
-
   .card {
-    @apply bg-white rounded-card shadow-card p-6;
+    @apply bg-white rounded-lg border border-border p-5;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   }
-
   .input-field {
-    @apply w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all duration-150;
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400;
   }
-
+  .label {
+    @apply block text-sm font-medium text-gray-700 mb-1.5;
+  }
   .badge {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    @apply text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700;
   }
-
-  .badge-active {
-    @apply badge bg-blue-100 text-blue-800;
+  .badge-danger {
+    @apply text-xs px-2 py-0.5 rounded bg-red-50 text-red-800;
   }
-
-  .badge-completed {
-    @apply badge bg-green-100 text-green-800;
+  .badge-success {
+    @apply text-xs px-2 py-0.5 rounded bg-green-50 text-green-800;
   }
-
-  .badge-pending {
-    @apply badge bg-yellow-100 text-yellow-800;
-  }
-}
-
-/* 스크롤바 커스텀 */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #a8a8a8;
-}
-
-/* 채팅 애니메이션 */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.message-appear {
-  animation: fadeInUp 0.2s ease-out;
-}
-
-/* A4 서류 미리보기 */
-.document-preview {
-  width: 210mm;
-  min-height: 297mm;
-  padding: 20mm 25mm;
-  background: white;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-  font-size: 10pt;
-  line-height: 1.8;
-  font-family: 'Pretendard Variable', Pretendard, serif;
 }
 
 @media print {
-  .document-preview {
-    box-shadow: none;
-    padding: 0;
+  body * {
+    visibility: hidden;
+  }
+  #print-area, #print-area * {
+    visibility: visible;
+  }
+  #print-area {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
   }
 }
